@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Account</title>
+  <style>
+    /* ---- Terminal look ---- */
+    body, html { height:100%; margin:0; background:#000; color:#0f0; font-family: 'Courier New', monospace; }
+    #terminal {
+      height:100%; padding:20px; overflow-y:auto; box-sizing:border-box;
+      background:#111; border:1px solid #333;
+    }
+    .prompt { color:#0f0; }
+    input { background:transparent; border:none; color:#0f0; font-family:inherit; font-size:inherit; outline:none; width:80%; }
+    .line { white-space: pre-wrap; }
+    .hidden { display:none; }
+  </style>
+</head>
+<body>
+<div id="terminal">
+  <div class="line">Welcome to <span class="prompt">My Account</span></div>
+  <div class="line">Type a command to open a site.</div>
+  <div class="line">Available commands: <strong>youtube</strong>, <strong>tiktok</strong>, <strong>websim</strong>, <strong>scratch</strong>, <strong>help</strong>, <strong>clear</strong></div>
+  <div class="line"><br></div>
+
+  <!-- Input line with custom prompt -->
+  <div id="inputLine" class="line">
+    <span class="prompt">C:\Windows\HtmlThing&gt;</span>
+    <input type="text" autofocus autocomplete="off" />
+  </div>
+</div>
+
+<script>
+  const links = {
+    youtube: "https://www.youtube.com/@L%C3%B2%C4%90%E1%BB%A9cTrung",
+    tiktok : "https://www.tiktok.com/@username_.true0_67",
+    websim : "https://websim.com/@alt_orNot_Idk",
+    scratch: "https://scratch.mit.edu/users/basic18977/",
+  };
+
+  const term = document.getElementById('terminal');
+  const inputLine = document.getElementById('inputLine');
+  const input = inputLine.querySelector('input');
+
+  function addLine(text, className = '') {
+    const div = document.createElement('div');
+    div.className = 'line ' + className;
+    div.textContent = text;
+    term.insertBefore(div, inputLine);
+    term.scrollTop = term.scrollHeight;
+  }
+
+  input.addEventListener('keydown', e => {
+    if (e.key !== 'Enter') return;
+    const cmd = input.value.trim().toLowerCase();
+    addLine(`C:\Windows\HtmlThing> ${input.value}`, 'prompt');
+    input.value = '';
+
+    if (cmd === 'clear') {
+      term.innerHTML = '';
+      term.appendChild(inputLine);
+      return;
+    }
+    if (cmd === 'help') {
+      addLine('Available commands:');
+      addLine('  youtube  → Open YouTube channel');
+      addLine('  tiktok   → Open TikTok profile');
+      addLine('  websim   → Open Websim profile');
+      addLine('  scratch  → Open Scratch profile');
+      addLine('  clear    → Clear screen');
+      addLine('  help     → Show this message');
+      return;
+    }
+    if (links[cmd]) {
+      addLine(`Opening ${cmd}...`);
+      window.open(links[cmd], '_blank');
+    } else if (cmd) {
+      addLine(`'${cmd}' is not recognized as a command. Type 'help' for options.`);
+    }
+  });
+
+  // Focus input when clicking anywhere
+  term.addEventListener('click', () => input.focus());
+</script>
+</body>
+</html>
